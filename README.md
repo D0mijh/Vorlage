@@ -34,17 +34,6 @@ Die Schülerinnen und Schüler steuern eine Auszubildende bzw. einen Auszubilden
 
 Das Spiel braucht keine Internetverbindung, keine Installation und keine Anmeldung.
 
-## Veröffentlichen mit GitHub Pages
-
-1. Auf [github.com](https://github.com) ein neues Repository anlegen, z. B. `warenvorlage`, Sichtbarkeit **Public**.
-2. **Add file → Upload files** wählen und `index.html`, `game.js` und `README.md` hochladen. Auf **Commit changes** klicken.
-3. Im Repository **Settings → Pages** öffnen.
-4. Bei **Source** „Deploy from a branch“ wählen, Branch **main** und Ordner **/(root)** einstellen, dann **Save**.
-5. Nach 1–2 Minuten erscheint oben der Link, z. B. `https://BENUTZERNAME.github.io/warenvorlage/`.
-
-## QR-Code erstellen
-
-Den Link aus Schritt 5 in einen QR-Code-Generator eingeben (z. B. den in Chrome eingebauten: Seite öffnen → Teilen → QR-Code erstellen). Den QR-Code auf eine Folie oder das Arbeitsblatt setzen.
 
 ## Texte anpassen
 
