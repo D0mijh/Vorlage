@@ -136,7 +136,7 @@ const IMG={"rolltop": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA
    INHALTE – hier lassen sich Texte leicht anpassen
    ========================================================= */
 const KUNDE = {
-  name: "Herr Häuslein", dativ: "Herrn Häuslein",
+  name: "Herr Haeuslein", dativ: "Herrn Haeuslein",
   wunsch: [
     "fährt jeden Tag mit dem Fahrrad zur Arbeit",
     "braucht eine Tasche für seinen Laptop (15 Zoll) und Unterlagen",
@@ -150,19 +150,19 @@ const GRUNDSAETZE = [
     nogo:"Den richtigen Zeitpunkt verpassen",
     regel:["Lege die Ware schon während der indirekten Bedarfsermittlung vor.","Oder direkt nach der direkten Bedarfsermittlung."],
     warum:"Ware überzeugt mehr als viele Worte. Der Kunde sieht schnell, ob die Richtung stimmt.",
-    tasche:"Sobald du weißt, dass Herr Häuslein eine Tasche für Laptop und Fahrrad sucht, holst du passende Taschen. Du kannst auch schon eine Tasche zeigen und dabei weiterfragen: „Soll Ihr Laptop so ein eigenes, gepolstertes Fach haben?“",
+    tasche:"Sobald du weißt, dass Herr Haeuslein eine Tasche für Laptop und Fahrrad sucht, holst du passende Taschen. Du kannst auch schon eine Tasche zeigen und dabei weiterfragen: „Soll Ihr Laptop so ein eigenes, gepolstertes Fach haben?“",
     bilder:[{img:"messenger",cap:"Tasche zeigen und weiterfragen"}] },
   { key:"R", nr:2, name:"Welcher Artikel?", ort:"Taschenregal",
     nogo:"Den falschen Artikel wählen",
     regel:["Der Artikel muss zum Kaufmotiv des Kunden passen."],
     warum:"Kaufmotive sind z. B. Sparsamkeit, Sicherheit, Notwendigkeit, Arbeits-/Zeitersparnis, Ansehen oder Schönheitsbedürfnis.",
-    tasche:"Kaufmotive von Herrn Häuslein: Notwendigkeit (neuer Job, er braucht eine Tasche), Sicherheit (Laptop geschützt, regenfest) und Sparsamkeit (ca. 100 €).",
+    tasche:"Kaufmotive von Herrn Haeuslein: Notwendigkeit (neuer Job, er braucht eine Tasche), Sicherheit (Laptop geschützt, regenfest) und Sparsamkeit (ca. 100 €).",
     bilder:[{img:"rolltop",cap:"Rolltop-Kuriertasche, wasserdicht",mark:"ok"},{img:"messenger",cap:"Messenger-Bag mit Laptopfach",mark:"ok"},{img:"rucksack",cap:"Laptop-Rucksack, wasserabweisend",mark:"ok"},{img:"handtasche",cap:"Handtasche aus Stoff: kein Laptopfach, nicht regenfest",mark:"no"},{img:"sport",cap:"Sporttasche: zu groß fürs Fahrrad",mark:"no"}] },
   { key:"T", nr:3, name:"Menge", ort:"Verkaufstisch",
     nogo:"Zu viele oder zu wenige Produkte präsentieren",
     regel:["Faustregel: 3–5 Artikel vorlegen.","Abgelehnte Produkte legst du weg."],
     warum:"Zu viele Taschen verwirren den Kunden. Zu wenige lassen ihm keine echte Auswahl.",
-    tasche:"Lege Herrn Häuslein die 3 passenden Taschen vor. Gefällt ihm eine nicht, räumst du sie zur Seite. So behält er den Überblick.",
+    tasche:"Lege Herrn Haeuslein die 3 passenden Taschen vor. Gefällt ihm eine nicht, räumst du sie zur Seite. So behält er den Überblick.",
     bilder:[{img:"rolltop",cap:"1"},{img:"messenger",cap:"2"},{img:"rucksack",cap:"3"}] },
   { key:"$", nr:4, name:"Preisklasse", ort:"Preisständer",
     nogo:"Die falsche Preisklasse wählen",
@@ -174,7 +174,7 @@ const GRUNDSAETZE = [
     nogo:"Dreckige oder fehlerhafte Ware vorlegen",
     regel:["Biete nur einwandfreie Ware an.","Behandle die Ware sachgerecht und wertschätzend."],
     warum:"Wie du mit der Ware umgehst, zeigt dem Kunden, was sie wert ist.",
-    tasche:"Prüfe vorher Reißverschlüsse, Schnallen und Nähte. Achte auf Flecken und Kratzer. Stelle die Tasche nicht auf den Boden. Nimm das Füllpapier heraus, damit Herr Häuslein hineinschauen kann.",
+    tasche:"Prüfe vorher Reißverschlüsse, Schnallen und Nähte. Achte auf Flecken und Kratzer. Stelle die Tasche nicht auf den Boden. Nimm das Füllpapier heraus, damit Herr Haeuslein hineinschauen kann.",
     bilder:[{img:"fleck",cap:"So nicht: Fleck, kaputter Reißverschluss",mark:"no"},{img:"messenger",cap:"Einwandfrei und sauber",mark:"ok"}] },
   { key:"M", nr:6, name:"Einbeziehen der Sinne des Kunden", ort:"Spiegel",
     nogo:"Die Ware nicht ausprobieren lassen",
@@ -228,7 +228,7 @@ MAP.forEach((row,y)=>[...row].forEach((ch,x)=>{
   const g=GRUNDSAETZE.find(g=>g.key===ch);
   if(g) stations.push({g,x,y});
   if(ch==="F") stations.push({npc:"berger",x,y});
-  if(ch==="Y") stations.push({npc:"yilmaz",x,y});
+  if(ch==="Y") stations.push({npc:"haeuslein",x,y});
 }));
 
 /* ---------- Speicher (optional) ---------- */
@@ -336,7 +336,7 @@ function person(px,py,dir,step,col){
   else { r(X+4,Y+3,1,1,"#222"); r(X+7,Y+3,1,1,"#222"); r(X+5,Y+5,2,1,"#d98b7a"); }
 }
 const PLAYER_COL={hair:"#4a2f1b",skin:"#f2c9a0",shirt:"#c0392b",pants:"#2c3e50",badge:true};
-const YILMAZ_COL={hair:"#2b1b10",skin:"#d9a77c",shirt:"#1f8a8a",pants:"#3b5b8c",beard:true};
+const HAEUSLEIN_COL={hair:"#2b1b10",skin:"#d9a77c",shirt:"#1f8a8a",pants:"#3b5b8c",beard:true};
 const BERGER_COL={hair:"#e0b04a",skin:"#f5d3b0",shirt:"#2e5fb8",pants:"#333",badge:true,long:true};
 
 const GLYPH={W:["10001","10001","10101","10101","01010"],M:["10001","11011","10101","10001","10001"],N:["1001","1101","1011","1001","1001"],
@@ -369,7 +369,7 @@ function drawTile(x,y){
     case "X": counter(x,y,true); break;
     case "x": counter(x,y,false); break;
     case "F": floor(x,y); person(x*TS+8,y*TS+15,"down",0,BERGER_COL); break;
-    case "Y": floor(x,y); person(x*TS+8,y*TS+15,"left",0,YILMAZ_COL); break;
+    case "Y": floor(x,y); person(x*TS+8,y*TS+15,"left",0,HAEUSLEIN_COL); break;
   }
 }
 function marker(s,t){
@@ -377,7 +377,7 @@ function marker(s,t){
   if(s.y===0){ X=s.x*TS+13; Y=3+Math.round(Math.sin(t/220)*1.5); }
   if(s.x===MW-1){ X=s.x*TS-6; }
   if(s.npc==="berger") return;
-  if(s.npc==="yilmaz"){
+  if(s.npc==="haeuslein"){
     if(allDone()){ r(X,Y,8,10,"#000"); r(X+1,Y+1,6,8,"#2e9e5b"); r(X+3,Y+2,2,4,"#fff"); r(X+3,Y+7,2,1,"#fff"); }
     else { r(X-1,Y+3,11,6,"#000"); r(X,Y+4,9,4,"#fff"); r(X+1,Y+5,1,1,"#555"); r(X+4,Y+5,1,1,"#555"); r(X+7,Y+5,1,1,"#555"); }
     return;
@@ -439,7 +439,7 @@ function loop(t){
   // Hinweis / Aktionsknopf
   const n=paused?null:nearest();
   act.classList.toggle("ready",!!n);
-  if(n){ hint.textContent = n.npc ? (n.npc==="yilmaz"?(allDone()?"❗ Herr Häuslein":"Herr Häuslein"):"Frau Berger") : (collected.has(n.g.nr)?"✔ ":"❗ ")+n.g.ort; hint.classList.add("show"); }
+  if(n){ hint.textContent = n.npc ? (n.npc==="haeuslein"?(allDone()?"❗ Herr Haeuslein":"Herr Haeuslein"):"Frau Berger") : (collected.has(n.g.nr)?"✔ ":"❗ ")+n.g.ort; hint.classList.add("show"); }
   else hint.classList.remove("show");
   requestAnimationFrame(loop);
 }
@@ -471,7 +471,7 @@ function interact(){
   if(paused) return;
   const n=nearest(); if(!n) return;
   if(n.npc==="berger") return showIntro(true);
-  if(n.npc==="yilmaz") return allDone() ? showEnd() : showWait();
+  if(n.npc==="haeuslein") return allDone() ? showEnd() : showWait();
   showCard(n.g);
 }
 
@@ -500,7 +500,7 @@ function showIntro(again){
     <h2>${again?"Weiter so!":"Hallo und willkommen!"}</h2>
     <p>Gleich kommt <b>${KUNDE.name}</b> zu uns. Das wissen wir schon über ihn:</p>
     ${kundeBox()}
-    <p>Herr Häuslein schaut sich schon in der Abteilung um. Sprich ihn erst an, wenn du alle 8 Grundsätze gesammelt hast.</p>
+    <p>Herr Haeuslein schaut sich schon in der Abteilung um. Sprich ihn erst an, wenn du alle 8 Grundsätze gesammelt hast.</p>
     <p>Überall, wo ein <b>❗</b> leuchtet, lernst du einen Grundsatz der Warenvorlage. Geh hin und drück auf <b>👀 Ansehen</b>.</p>
     <div class="note">📝 Füll dabei deinen Notizzettel aus – immer konkret für die Tasche von ${KUNDE.dativ}.</div>
     <p>Du hast schon <b>${collected.size} von 8</b> Grundsätzen gefunden.</p>
@@ -516,7 +516,7 @@ function showCard(g){
     <div class="nogo"><span class="ic">✗</span><div><small>No-Go</small>${esc(g.nogo)}</div></div>
     <div class="rule"><span class="ic">✓</span><div><small>So machst du es richtig</small>${g.regel.map(esc).join("<br>")}</div></div>
     <p class="warum">${esc(g.warum)}</p>
-    <h3>Bei Herrn Häuslein</h3>
+    <h3>Bei Herrn Haeuslein</h3>
     ${g.bilder?`<div class="gal${g.bilder.length===3?" three":""}">${g.bilder.map(bildHTML).join("")}</div>`:""}
     ${g.sinne?`<div class="sinne">${g.sinne.map(s=>`<div><span>${s[0]}</span><b>${s[1]}</b><br>${esc(s[2])}</div>`).join("")}</div>`:""}
     ${g.chips?`<div class="chips">${g.chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>`:""}
@@ -528,16 +528,16 @@ function showCard(g){
     });
 }
 function showWait(){
-  open(`<span class="tag pix">Herr Häuslein</span>
+  open(`<span class="tag pix">Herr Haeuslein</span>
     <p style="font-size:18px">„Danke, ich schaue mich noch ein bisschen um.“</p>
-    <div class="note">Sammle erst alle Grundsätze (${collected.size}/8). Dann sprichst du Herrn Häuslein an.</div>
+    <div class="note">Sammle erst alle Grundsätze (${collected.size}/8). Dann sprichst du Herrn Haeuslein an.</div>
     <div class="row"><button class="btn green" data-close="ok">OK</button></div>`);
 }
 function showAllCollected(){
   open(`<div class="big">✅</div>
     <h2 class="pix center">Alle 8 Grundsätze gesammelt!</h2>
-    <p class="center">Herr Häuslein wartet auf dich. Geh zu ihm und sprich ihn an.</p>
-    <div class="row"><button class="btn green" data-close="ok">Zu Herrn Häuslein</button></div>`);
+    <p class="center">Herr Haeuslein wartet auf dich. Geh zu ihm und sprich ihn an.</p>
+    <div class="row"><button class="btn green" data-close="ok">Zu Herrn Haeuslein</button></div>`);
 }
 function showNotes(){
   const items=GRUNDSAETZE.map(g=>collected.has(g.nr)
@@ -550,7 +550,7 @@ function showNotes(){
     <div class="row"><button class="btn green" data-close="ok">Zurück ins Spiel</button></div>`);
 }
 function showEnd(){
-  open(`<span class="tag pix">Herr Häuslein</span>
+  open(`<span class="tag pix">Herr Haeuslein</span>
     <p style="font-size:18px">„Guten Tag! Ich suche eine Tasche für die Arbeit. Können Sie mich beraten?“</p>
     <h2 class="pix center">Geschafft!</h2>
     <p class="center">Du hast alle <b>8 Grundsätze der Warenvorlage</b> gesammelt.</p>
