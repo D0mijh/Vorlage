@@ -114,7 +114,7 @@
 <body>
 <div id="app">
   <header>
-    <div id="progress"><div id="bar"><div id="barFill"></div></div><div id="count" class="pix">0/8</div></div>
+    <div id="progress"><div id="bar"><div id="barFill"></div></div><div id="count" class="pix">0/6</div></div>
     <button class="btn" id="notesBtn">📝 Notizen</button>
   </header>
   <div id="stage"><canvas id="c" width="192" height="256"></canvas><div id="hint" class="pix"></div></div>
@@ -140,7 +140,7 @@ const KUNDE = {
   wunsch: [
     "fährt jeden Tag mit dem Fahrrad zur Arbeit",
     "braucht eine Tasche für seinen Laptop (15 Zoll) und Unterlagen",
-    "die Tasche soll bei Regen dicht halten",
+    "die Tasche soll wasserabweisend sein",
     "möchte ungefähr 100 € ausgeben"
   ]
 };
@@ -148,51 +148,40 @@ const KUNDE = {
 const GRUNDSAETZE = [
   { key:"U", nr:1, name:"Zeitpunkt", ort:"Wanduhr",
     nogo:"Den richtigen Zeitpunkt verpassen",
-    regel:["Lege die Ware schon während der indirekten Bedarfsermittlung vor.","Oder direkt nach der direkten Bedarfsermittlung."],
+    regel:["Die Warenvorlage läuft häufig parallel zur Bedarfsermittlung bzw. Verkaufsargumentation.","Bei direkter Bedarfsermittlung: Ware erst vorlegen, wenn der Bedarf ermittelt wurde.","Bei indirekter Bedarfsermittlung: Warenvorlage zu Beginn, da ein Testangebot vorgelegt wird."],
     warum:"Ware überzeugt mehr als viele Worte. Der Kunde sieht schnell, ob die Richtung stimmt.",
     tasche:"Sobald du weißt, dass Herr Haeuslein eine Tasche für Laptop und Fahrrad sucht, holst du passende Taschen. Du kannst auch schon eine Tasche zeigen und dabei weiterfragen: „Soll Ihr Laptop so ein eigenes, gepolstertes Fach haben?“",
     bilder:[{img:"messenger",cap:"Tasche zeigen und weiterfragen"}] },
   { key:"R", nr:2, name:"Welcher Artikel?", ort:"Taschenregal",
     nogo:"Den falschen Artikel wählen",
-    regel:["Der Artikel muss zum Kaufmotiv des Kunden passen."],
+    regel:["Lege Ware vor, die auf die Kaufmotive des Kunden abgestimmt ist.","Wichtig: Dafür brauchst du Warenkenntnisse, also Wissen zum Sortiment bzw. zur Ware."],
     warum:"Kaufmotive sind z. B. Sparsamkeit, Sicherheit, Notwendigkeit, Arbeits-/Zeitersparnis, Ansehen oder Schönheitsbedürfnis.",
     tasche:"Kaufmotive von Herrn Haeuslein: Notwendigkeit (neuer Job, er braucht eine Tasche), Sicherheit (Laptop geschützt, regenfest) und Sparsamkeit (ca. 100 €).",
     bilder:[{img:"rolltop",cap:"Rolltop-Kuriertasche, wasserdicht",mark:"ok"},{img:"messenger",cap:"Messenger-Bag mit Laptopfach",mark:"ok"},{img:"rucksack",cap:"Laptop-Rucksack, wasserabweisend",mark:"ok"},{img:"handtasche",cap:"Handtasche aus Stoff: kein Laptopfach, nicht regenfest",mark:"no"},{img:"sport",cap:"Sporttasche: zu groß fürs Fahrrad",mark:"no"}] },
   { key:"T", nr:3, name:"Menge", ort:"Verkaufstisch",
     nogo:"Zu viele oder zu wenige Produkte präsentieren",
     regel:["Faustregel: 3–5 Artikel vorlegen.","Abgelehnte Produkte legst du weg."],
-    warum:"Zu viele Taschen verwirren den Kunden. Zu wenige lassen ihm keine echte Auswahl.",
+    warum:"Zu wenig Artikel: Der Kunde hat keine Vergleichsmöglichkeiten. Zu viele Artikel: Es entsteht Unübersichtlichkeit.",
     tasche:"Lege Herrn Haeuslein die 3 passenden Taschen vor. Gefällt ihm eine nicht, räumst du sie zur Seite. So behält er den Überblick.",
     bilder:[{img:"rolltop",cap:"1"},{img:"messenger",cap:"2"},{img:"rucksack",cap:"3"}] },
   { key:"$", nr:4, name:"Preisklasse", ort:"Preisständer",
     nogo:"Die falsche Preisklasse wählen",
-    regel:["Starte mit einem Produkt in der mittleren Preisklasse."],
-    warum:"So hast du Spielraum nach oben und nach unten. Der Kunde fühlt sich nicht unter Druck gesetzt.",
+    regel:["Lege Artikel der mittleren Preisklasse und Qualität vor.","Je nach Reaktion des Kunden variierst du die Preisklasse."],
+    warum:"Höhere Preisklassen können den Kunden abschrecken. Niedrigere Preisklassen genügen evtl. den Ansprüchen des Kunden nicht.",
     tasche:"Starte mit der Messenger-Bag. Danach kannst du günstiger oder teurer weitergehen.",
     bilder:[{img:"rolltop",cap:"49,95 €",price:true},{img:"messenger",cap:"79,95 €",price:true,mark:"start"},{img:"rucksack",cap:"119,00 €",price:true}] },
   { key:"K", nr:5, name:"Zustand und Umgang mit der Ware", ort:"Warenkiste",
     nogo:"Dreckige oder fehlerhafte Ware vorlegen",
-    regel:["Biete nur einwandfreie Ware an.","Behandle die Ware sachgerecht und wertschätzend."],
+    regel:["Lege ausschließlich saubere und einwandfreie Ware vor.","Gehe sorgfältig und sachgerecht mit der Ware um."],
     warum:"Wie du mit der Ware umgehst, zeigt dem Kunden, was sie wert ist.",
     tasche:"Prüfe vorher Reißverschlüsse, Schnallen und Nähte. Achte auf Flecken und Kratzer. Stelle die Tasche nicht auf den Boden. Nimm das Füllpapier heraus, damit Herr Haeuslein hineinschauen kann.",
     bilder:[{img:"fleck",cap:"So nicht: Fleck, kaputter Reißverschluss",mark:"no"},{img:"messenger",cap:"Einwandfrei und sauber",mark:"ok"}] },
   { key:"M", nr:6, name:"Einbeziehen der Sinne des Kunden", ort:"Spiegel",
     nogo:"Die Ware nicht ausprobieren lassen",
-    regel:["Sprich so viele Sinne des Kunden wie möglich an.","Gib dem Kunden die Ware in die Hand."],
-    warum:"Was der Kunde selbst sieht, fühlt und ausprobiert, überzeugt ihn am meisten.",
+    regel:["Sprich so viele Sinne des Kunden wie möglich an: Sehen, Hören, Riechen, Schmecken, Berühren.","Beim Sinn „Sehen“ achtest du auf die bestmögliche Präsentation, z. B. gutes Licht."],
+    warum:"Ziel: Verstärkung des Kaufwunsches. Was der Kunde selbst erlebt, überzeugt ihn am meisten.",
     bilder:[{img:"spiegel",cap:"Umhängen und im Spiegel anschauen",wide:true}],
-    sinne:[["👀","Sehen","Farbe, Reflektoren, Fächer"],["✋","Fühlen","Material, gepolstertes Laptopfach"],["🎒","Ausprobieren","umhängen, Laptop hineinstecken"],["👂","Hören","Klick des Magnetverschlusses"]] },
-  { key:"C", nr:7, name:"Ergänzungsprodukte", ort:"Pflegeregal",
-    nogo:"Ergänzungsartikel vergessen anzubieten",
-    regel:["Biete passende Ergänzungsartikel an.","Stelle die Funktionsfähigkeit der Produkte sicher."],
-    warum:"Erst mit Ergänzungsartikeln ist der Kauf richtig nützlich – wie die Batterien zur Fernbedienung.",
-    bilder:[{img:"spray",cap:"Imprägnierspray"},{img:"regen",cap:"Regenhülle (passt zu jeder Tasche)"},{img:"reflektor",cap:"Reflektor-Anhänger"},{img:"huelle",cap:"Laptophülle"}] },
-  { key:"X", nr:8, name:"Serviceleistungen", ort:"Kasse",
-    nogo:"Serviceleistungen vergessen anzubieten",
-    regel:["Biete Serviceleistungen an, um den Kunden zu binden."],
-    warum:"Guter Service sorgt dafür, dass der Kunde gerne wiederkommt.",
-    bilder:[{img:"geschenk",cap:"Geschenkverpackung",wide:true}],
-    chips:["Umtauschmöglichkeit","Reparaturservice","Kundenkarte mit Bonuspunkten","Ware zurücklegen","Lieferung nach Hause"] }
+    sinne:[["👀","Sehen","Farbe, Reflektoren, Fächer – bei gutem Licht"],["✋","Berühren","Material fühlen, umhängen, Laptop hineinstecken"],["👂","Hören","Klick des Magnetverschlusses"],["👃","Riechen","Geruch von neuem Material oder Leder"],["👅","Schmecken","bei Taschen nicht möglich, z. B. bei Lebensmitteln"]] }
 ];
 
 /* =========================================================
@@ -212,10 +201,10 @@ const MAP = [
   "W.....Tt...W",
   "W..........W",
   "W.......Y..W",
-  "WK........CW",
+  "WK........rW",
   "W..........W",
   "W..........W",
-  "W..F....XxxW",
+  "W..F....xxxW",
   "W..........W",
   "WWWWWDDWWWWW"
 ];
@@ -232,7 +221,7 @@ MAP.forEach((row,y)=>[...row].forEach((ch,x)=>{
 }));
 
 /* ---------- Speicher (optional) ---------- */
-const SAVE_KEY="magnus_warenvorlage_v1";
+const SAVE_KEY="magnus_warenvorlage_v2";
 let collected=new Set();
 try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)||"[]"); if(Array.isArray(s)) s.forEach(n=>collected.add(n)); }catch(e){}
 function save(){ try{ localStorage.setItem(SAVE_KEY,JSON.stringify([...collected])); }catch(e){} }
@@ -490,7 +479,7 @@ function showStart(){
     <h2 class="pix center">Warenhaus Magnus</h2>
     <p class="center"><b>Die Warenvorlage</b></p>
     <p>Du arbeitest heute in der <b>Taschenabteilung</b>. Gleich kommt ein Kunde, den du beraten sollst.</p>
-    <p>Lauf durch die Abteilung und sammle die <b>8 Grundsätze der Warenvorlage</b>.</p>
+    <p>Lauf durch die Abteilung und sammle die <b>6 Grundsätze der Warenvorlage</b>.</p>
     <p>🎮 Steuerung: Steuerkreuz unten links · 👀 Knopf unten rechts zum Ansehen</p>
     <div class="row"><button class="btn red" data-close="start">▶ Start</button></div>`,
     ()=>showIntro(false));
@@ -500,10 +489,10 @@ function showIntro(again){
     <h2>${again?"Weiter so!":"Hallo und willkommen!"}</h2>
     <p>Gleich kommt <b>${KUNDE.name}</b> zu uns. Das wissen wir schon über ihn:</p>
     ${kundeBox()}
-    <p>Herr Haeuslein schaut sich schon in der Abteilung um. Sprich ihn erst an, wenn du alle 8 Grundsätze gesammelt hast.</p>
+    <p>Herr Haeuslein schaut sich schon in der Abteilung um. Sprich ihn erst an, wenn du alle 6 Grundsätze gesammelt hast.</p>
     <p>Überall, wo ein <b>❗</b> leuchtet, lernst du einen Grundsatz der Warenvorlage. Geh hin und drück auf <b>👀 Ansehen</b>.</p>
     <div class="note">📝 Füll dabei deinen Notizzettel aus – immer konkret für die Tasche von ${KUNDE.dativ}.</div>
-    <p>Du hast schon <b>${collected.size} von 8</b> Grundsätzen gefunden.</p>
+    <p>Du hast schon <b>${collected.size} von 6</b> Grundsätzen gefunden.</p>
     <div class="row"><button class="btn green" data-close="ok">Los geht's!</button></div>`);
 }
 function bildHTML(b){
@@ -512,7 +501,7 @@ function bildHTML(b){
 }
 function showCard(g){
   const neu=!collected.has(g.nr);
-  open(`<div class="head"><span class="num pix">${g.nr}</span><div><div class="ort pix">${esc(g.ort)} · ${g.nr}/8</div><h2>${esc(g.name)}</h2></div></div>
+  open(`<div class="head"><span class="num pix">${g.nr}</span><div><div class="ort pix">${esc(g.ort)} · ${g.nr}/6</div><h2>${esc(g.name)}</h2></div></div>
     <div class="nogo"><span class="ic">✗</span><div><small>No-Go</small>${esc(g.nogo)}</div></div>
     <div class="rule"><span class="ic">✓</span><div><small>So machst du es richtig</small>${g.regel.map(esc).join("<br>")}</div></div>
     <p class="warum">${esc(g.warum)}</p>
@@ -530,12 +519,12 @@ function showCard(g){
 function showWait(){
   open(`<span class="tag pix">Herr Haeuslein</span>
     <p style="font-size:18px">„Danke, ich schaue mich noch ein bisschen um.“</p>
-    <div class="note">Sammle erst alle Grundsätze (${collected.size}/8). Dann sprichst du Herrn Haeuslein an.</div>
+    <div class="note">Sammle erst alle Grundsätze (${collected.size}/6). Dann sprichst du Herrn Haeuslein an.</div>
     <div class="row"><button class="btn green" data-close="ok">OK</button></div>`);
 }
 function showAllCollected(){
   open(`<div class="big">✅</div>
-    <h2 class="pix center">Alle 8 Grundsätze gesammelt!</h2>
+    <h2 class="pix center">Alle 6 Grundsätze gesammelt!</h2>
     <p class="center">Herr Haeuslein wartet auf dich. Geh zu ihm und sprich ihn an.</p>
     <div class="row"><button class="btn green" data-close="ok">Zu Herrn Haeuslein</button></div>`);
 }
@@ -553,7 +542,7 @@ function showEnd(){
   open(`<span class="tag pix">Herr Haeuslein</span>
     <p style="font-size:18px">„Guten Tag! Ich suche eine Tasche für die Arbeit. Können Sie mich beraten?“</p>
     <h2 class="pix center">Geschafft!</h2>
-    <p class="center">Du hast alle <b>8 Grundsätze der Warenvorlage</b> gesammelt.</p>
+    <p class="center">Du hast alle <b>6 Grundsätze der Warenvorlage</b> gesammelt.</p>
     <div class="note">📝 Prüfe deinen Notizzettel: Jede Zeile soll konkret zur Tasche von ${KUNDE.dativ} passen.</div>
     <p class="center" style="font-size:19px"><b>Bereite dich jetzt auf das Gespräch mit ${KUNDE.dativ} vor!</b></p>
     <div class="row">
@@ -570,8 +559,8 @@ document.getElementById("notesBtn").addEventListener("click",()=>{ if(!ov.classL
 
 /* ---------- Fortschritt & Größe ---------- */
 function updateBar(){
-  document.getElementById("count").textContent=`${collected.size}/8`;
-  document.getElementById("barFill").style.width=`${collected.size/8*100}%`;
+  document.getElementById("count").textContent=`${collected.size}/6`;
+  document.getElementById("barFill").style.width=`${collected.size/6*100}%`;
 }
 function fit(){
   const st=document.getElementById("stage").getBoundingClientRect();
