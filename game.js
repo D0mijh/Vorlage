@@ -8,10 +8,10 @@ const IMG={"handtasche": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
    INHALTE – hier lassen sich Texte leicht anpassen
    ========================================================= */
 const KUNDE = {
-  name: "Herr Haeuslein", dativ: "Herrn Haeuslein",
+  name: "Herr Hechtel", dativ: "Herrn Hechtel",
   wunsch: [
     "fährt jeden Tag mit dem Fahrrad zur Arbeit",
-    "braucht eine Tasche für seinen Laptop (15 Zoll) und Unterlagen",
+    "braucht eine Tasche für seinen Laptop (15,6 Zoll) und Unterlagen",
     "die Tasche soll wasserabweisend sein",
     "möchte ungefähr 100 € ausgeben"
   ]
@@ -84,7 +84,7 @@ MAP.forEach((row,y)=>[...row].forEach((ch,x)=>{
   const g=GRUNDSAETZE.find(g=>g.key===ch);
   if(g) stations.push({g,x,y});
   if(ch==="F") stations.push({npc:"berger",x,y});
-  if(ch==="Y") stations.push({npc:"haeuslein",x,y});
+  if(ch==="Y") stations.push({npc:"hechtel",x,y});
 }));
 
 /* ---------- Speicher (optional) ---------- */
@@ -233,9 +233,8 @@ function marker(s,t){
   if(s.y===0){ X=s.x*TS+13; Y=3+Math.round(Math.sin(t/220)*1.5); }
   if(s.x===MW-1){ X=s.x*TS-6; }
   if(s.npc==="berger") return;
-  if(s.npc==="haeuslein"){
-    if(allDone()){ r(X,Y,8,10,"#000"); r(X+1,Y+1,6,8,"#2e9e5b"); r(X+3,Y+2,2,4,"#fff"); r(X+3,Y+7,2,1,"#fff"); }
-    else { r(X-1,Y+3,11,6,"#000"); r(X,Y+4,9,4,"#fff"); r(X+1,Y+5,1,1,"#555"); r(X+4,Y+5,1,1,"#555"); r(X+7,Y+5,1,1,"#555"); }
+  if(s.npc==="hechtel"){
+    r(X-1,Y+3,11,6,"#000"); r(X,Y+4,9,4,"#fff"); r(X+1,Y+5,1,1,"#555"); r(X+4,Y+5,1,1,"#555"); r(X+7,Y+5,1,1,"#555");
     return;
   }
   if(collected.has(s.g.nr)){
@@ -295,7 +294,7 @@ function loop(t){
   // Hinweis / Aktionsknopf
   const n=paused?null:nearest();
   act.classList.toggle("ready",!!n);
-  if(n){ hint.textContent = n.npc ? (n.npc==="haeuslein"?(allDone()?"❗ Herr Haeuslein":"Herr Haeuslein"):"Frau Berger") : (collected.has(n.g.nr)?"✔ ":"❗ ")+n.g.ort; hint.classList.add("show"); }
+  if(n){ hint.textContent = n.npc ? (n.npc==="hechtel"?"💬 Herr Hechtel":"Frau Berger") : (collected.has(n.g.nr)?"✔ ":"❗ ")+n.g.ort; hint.classList.add("show"); }
   else hint.classList.remove("show");
   requestAnimationFrame(loop);
 }
@@ -327,7 +326,7 @@ function interact(){
   if(paused) return;
   const n=nearest(); if(!n) return;
   if(n.npc==="berger") return showIntro(true);
-  if(n.npc==="haeuslein") return allDone() ? showEnd() : showWait();
+  if(n.npc==="hechtel") return showHechtel();
   showCard(n.g);
 }
 
@@ -339,14 +338,14 @@ function open(html,onClose){
   card.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>{ ov.classList.remove("show"); paused=false; if(onClose) onClose(b.dataset.close); }));
 }
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-const kundeBox=()=>`<div class="cust"><b>🧑‍💼 ${KUNDE.name}</b><ul>${KUNDE.wunsch.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>`;
+const kundeBox=()=>`<div class="cust"><b>🧑‍💼 Beispielkunde: ${KUNDE.name}</b><ul>${KUNDE.wunsch.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>`;
 
 function showStart(){
   open(`<div class="big">🏬👜</div>
     <h2 class="pix center">Warenhaus Magnus</h2>
     <p class="center"><b>Die Warenvorlage</b></p>
-    <p>Du arbeitest heute in der <b>Taschenabteilung</b>. Gleich kommt ein Kunde, den du beraten sollst.</p>
-    <p>Lauf durch die Abteilung und sammle die <b>6 Grundsätze der Warenvorlage</b>.</p>
+    <p>Du arbeitest heute in der <b>Taschenabteilung</b>. Frau Berger hat für den Pausenraum ein <b>Whiteboard</b> gekauft. Dort soll ein Tafelbild zur Warenvorlage hängen.</p>
+    <p>Lauf durch die Abteilung, sammle die <b>6 Grundsätze der Warenvorlage</b> und mach dir Notizen für das Tafelbild.</p>
     <p>🎮 Steuerung: Steuerkreuz unten links · 👀 Knopf unten rechts zum Ansehen</p>
     <div class="row"><button class="btn red" data-close="start">▶ Start</button></div>`,
     ()=>showIntro(false));
@@ -354,11 +353,11 @@ function showStart(){
 function showIntro(again){
   open(`<span class="tag pix">Frau Berger · Ausbilderin</span>
     <h2>${again?"Weiter so!":"Hallo und willkommen!"}</h2>
-    <p>Gleich kommt <b>${KUNDE.name}</b> zu uns. Das wissen wir schon über ihn:</p>
-    ${kundeBox()}
-    <p>Herr Haeuslein schaut sich schon in der Abteilung um. Sprich ihn erst an, wenn du alle 6 Grundsätze gesammelt hast.</p>
+    <p>Ich habe für unseren Pausenraum ein großes <b>Whiteboard</b> gekauft. Dort sollen ab sofort wichtige und aktuelle Informationen für alle Mitarbeiter stehen.</p>
+    <p>Als Erstes soll dort ein <b>Tafelbild zur Warenvorlage</b> hängen. So sehen alle, wie man Ware verkaufsfördernd vorlegt. Als Beispiel nehmen wir unseren Kunden <b>${KUNDE.dativ}</b>.</p>
+    <p>💬 Herr Hechtel ist gerade in der Abteilung. Sprich ihn an. Er erzählt dir, was er sucht.</p>
     <p>Überall, wo ein <b>❗</b> leuchtet, lernst du einen Grundsatz der Warenvorlage. Geh hin und drück auf <b>👀 Ansehen</b>.</p>
-    <div class="note">📝 Füll dabei deinen Notizzettel aus – immer konkret für die Tasche von ${KUNDE.dativ}.</div>
+    <div class="note">📝 Halte alles auf deinem Notizzettel fest. Das sind deine Notizen für das Tafelbild.</div>
     <p>Du hast schon <b>${collected.size} von 6</b> Grundsätzen gefunden.</p>
     <div class="row"><button class="btn green" data-close="ok">Los geht's!</button></div>`);
 }
@@ -380,20 +379,26 @@ function showCard(g){
     <div class="note">✎ Notizzettel, Zeile „${esc(g.name)}“</div>
     <div class="row"><button class="btn green" data-close="ok">${neu?"Notiert ✔":"Schließen"}</button></div>`,
     ()=>{
-      if(neu){ collected.add(g.nr); save(); updateBar(); if(allDone()) setTimeout(showAllCollected,250); }
+      if(neu){ collected.add(g.nr); save(); updateBar(); if(allDone()) setTimeout(showEnd,250); }
     });
 }
-function showWait(){
-  open(`<span class="tag pix">Herr Haeuslein</span>
-    <p style="font-size:18px">„Danke, ich schaue mich noch ein bisschen um.“</p>
-    <div class="note">Sammle erst alle Grundsätze (${collected.size}/6). Dann sprichst du Herrn Haeuslein an.</div>
-    <div class="row"><button class="btn green" data-close="ok">OK</button></div>`);
+function showHechtel(){
+  open(`<span class="tag pix">Herr Hechtel · Kunde</span>
+    <p style="font-size:18px">„Guten Tag! Ich suche eine neue Tasche. Ich erzähle Ihnen gern, worauf es mir ankommt:“</p>
+    <div class="cust"><ul>
+      <li><b>Bedarf:</b> „Ich fahre jeden Tag mit dem Fahrrad zur Arbeit. Die Tasche muss wasserabweisend sein.“</li>
+      <li><b>Inhalt:</b> „Mein Laptop (15,6 Zoll) und meine Unterlagen müssen hineinpassen.“</li>
+      <li><b>Kaufmotive:</b> „Meine alte Tasche ist kaputt, ich brauche dringend eine neue. Mein Laptop soll sicher und trocken bleiben. Und ich möchte nicht zu viel Geld ausgeben.“</li>
+      <li><b>Preis:</b> „Ungefähr 100 € möchte ich ausgeben.“</li>
+    </ul></div>
+    <div class="note">📝 Diese Infos brauchst du für das Tafelbild. Seine Kaufmotive: Notwendigkeit, Sicherheit, Sparsamkeit.</div>
+    <div class="row"><button class="btn green" data-close="ok">Danke, Herr Hechtel!</button></div>`);
 }
 function showAllCollected(){
   open(`<div class="big">✅</div>
     <h2 class="pix center">Alle 6 Grundsätze gesammelt!</h2>
-    <p class="center">Herr Haeuslein wartet auf dich. Geh zu ihm und sprich ihn an.</p>
-    <div class="row"><button class="btn green" data-close="ok">Zu Herrn Haeuslein</button></div>`);
+    <p class="center">Herr Hechtel wartet auf dich. Geh zu ihm und sprich ihn an.</p>
+    <div class="row"><button class="btn green" data-close="ok">Zu Herrn Hechtel</button></div>`);
 }
 function showNotes(){
   const items=GRUNDSAETZE.map(g=>collected.has(g.nr)
@@ -406,12 +411,12 @@ function showNotes(){
     <div class="row"><button class="btn green" data-close="ok">Zurück ins Spiel</button></div>`);
 }
 function showEnd(){
-  open(`<span class="tag pix">Herr Haeuslein</span>
-    <p style="font-size:18px">„Guten Tag! Ich suche eine Tasche für die Arbeit. Können Sie mich beraten?“</p>
+  open(`<div class="big">✅</div>
     <h2 class="pix center">Geschafft!</h2>
     <p class="center">Du hast alle <b>6 Grundsätze der Warenvorlage</b> gesammelt.</p>
-    <div class="note">📝 Prüfe deinen Notizzettel: Jede Zeile soll konkret zur Tasche von ${KUNDE.dativ} passen.</div>
-    <p class="center" style="font-size:19px"><b>Bereite dich jetzt auf das Gespräch mit ${KUNDE.dativ} vor!</b></p>
+    <div class="note">📝 Prüfe deinen Notizzettel: Er ist die Grundlage für euer Tafelbild.</div>
+    <p class="center" style="font-size:19px"><b>Vergleiche jetzt deinen Notizzettel mit der Klasse!</b></p>
+    <p class="center">Danach gestaltet ihr in Gruppen ein Tafelbild für das Whiteboard im Pausenraum – am Beispiel von ${KUNDE.dativ}.</p>
     <div class="row">
       <button class="btn" data-close="again">↺ Nochmal spielen</button>
       <button class="btn" data-close="notes">📝 Notizen</button>
